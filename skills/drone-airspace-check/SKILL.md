@@ -5,7 +5,7 @@ description: Check whether a drone (UAS) can fly at a location right now and ide
 
 # Drone airspace check
 
-Uses the Tensorust UAS service (hosted MCP server `com.tensorust/uas-pro`, REST API at `https://uas.tensorust.com`). Data comes from live FAA sources. Not for navigation: the remote pilot stays responsible for checking official FAA sources and getting LAANC or other authorization.
+Uses the Tensorust UAS service (hosted MCP server `com.tensorust/drone-airspace-tfr`, REST API at `https://uas.tensorust.com`). Data comes from live FAA sources. Not for navigation: the remote pilot stays responsible for checking official FAA sources and getting LAANC or other authorization.
 
 ## Connect
 

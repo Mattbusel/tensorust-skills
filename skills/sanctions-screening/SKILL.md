@@ -5,7 +5,7 @@ description: Sanctions and restricted-party screening for companies and people b
 
 # Sanctions screening
 
-Screens names through the Tensorust restricted-parties service (hosted MCP server `com.tensorust/restricted-parties` and REST API at `https://feed.tensorust.com`). Every answer cites the list, the listing date and the source document.
+Screens names through the Tensorust restricted-parties service (hosted MCP server `com.tensorust/sanctions-screening` and REST API at `https://feed.tensorust.com`). Every answer cites the list, the listing date and the source document.
 
 ## When to use
 
