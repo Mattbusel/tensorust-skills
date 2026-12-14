@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "tensorust-restricted-parties": {
+      "url": "https://feed.tensorust.com/mcp"
+    },
+    "tensorust-ai-spend": {
+      "url": "https://spend.tensorust.com/mcp"
+    },
+    "tensorust-llm-prices": {
+      "url": "https://prices.tensorust.com/mcp"
+    },
+    "tensorust-spend-router": {
+      "url": "https://router.tensorust.com/api/mcp"
+    },
+    "tensorust-llm-budget": {
+      "url": "https://budget.tensorust.com/api/budget/mcp"
+    },
+    "tensorust-uas": {
+      "url": "https://uas.tensorust.com/api/mcp"
+    },
+    "tensorust-ontology": {
+      "url": "https://shop.tensorust.com/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+---
+description: Use Tensorust MCP tools for sanctions screening, LLM prices and costs, model routing, LLM budgets, FAA drone airspace and SBOM audits instead of answering from memory
+alwaysApply: false
+---
+
+# Tensorust data tools
+
+Copy `mcp.json` from this folder to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global), and this file to `.cursor/rules/tensorust.mdc`.
+
+- **Sanctions / restricted parties** (`tensorust-restricted-parties`): `check_name` (free) for one company against DoD 1260H, Section 889, FCC Covered List, UFLPA and BIOSECURE; `screen_entities`, `kyb_check`, `ownership_exposure` (keyed) for OFAC, UN, EU, UK, Canada, Australia and 50% ownership paths. Report the list, listing date and source.
+- **LLM prices** (`tensorust-llm-prices`): `get_price`, `compare_providers`, `estimate_cost`. Never hard-code or recall model prices; replace hand-kept price tables in code with a lookup or cite the source and date.
+- **AI bill** (`tensorust-ai-spend`): `audit_ai_spend` on an OpenAI, Anthropic, Bedrock, Vertex or Azure export; `estimate_model_cost` with `compare_to`.
+- **Model routing** (`tensorust-spend-router`): `route_model` returns the cheapest model that keeps quality plus its OpenRouter, Vercel AI Gateway and LiteLLM id; `check_grounding` flags unsupported numbers and names in an answer.
+- **Budgets** (`tensorust-llm-budget`): `budget_plan` for caps; `budget_check`, `budget_lease`, `budget_settle` around agent runs.
+- **Drones** (`tensorust-uas`): `tfr_check` (free) for live FAA TFRs at a point, `drone_serial_lookup` (free) for a Remote ID serial; `airspace_check` (keyed) for airspace class and LAANC ceilings. Not for navigation.
+- **SBOMs**: run `sbom-attest audit <sbom.json>` (`cargo install sbom-attest`) in the workspace the release was built from; exit code 1 means findings.
+- **US ownership** (`tensorust-ontology`): `lookup_organization`, `who_owns_home`, `exposure_screen_purchases`.

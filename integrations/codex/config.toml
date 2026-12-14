@@ -1,0 +1,24 @@
+# Tensorust hosted MCP servers for OpenAI Codex (CLI and IDE extension).
+# Append to ~/.codex/config.toml. Skills: copy any folder from skills/ into ~/.codex/skills/.
+# Free tools need no key; for keyed tools add  http_headers = { Authorization = "Bearer <key>" }
+
+[mcp_servers.tensorust-restricted-parties]
+url = "https://feed.tensorust.com/mcp"
+
+[mcp_servers.tensorust-ai-spend]
+url = "https://spend.tensorust.com/mcp"
+
+[mcp_servers.tensorust-llm-prices]
+url = "https://prices.tensorust.com/mcp"
+
+[mcp_servers.tensorust-spend-router]
+url = "https://router.tensorust.com/api/mcp"
+
+[mcp_servers.tensorust-llm-budget]
+url = "https://budget.tensorust.com/api/budget/mcp"
+
+[mcp_servers.tensorust-uas]
+url = "https://uas.tensorust.com/api/mcp"
+
+[mcp_servers.tensorust-ontology]
+url = "https://shop.tensorust.com/api/mcp"

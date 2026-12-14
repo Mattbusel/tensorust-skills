@@ -5,14 +5,14 @@
     "email": "mattbusel@tensorust.com"
   },
   "metadata": {
-    "description": "Public-records data skills from Tensorust: counterparty and restricted-vendor screening, private credit loan marks, No Surprises Act IDR offers, and LLM API prices",
-    "version": "1.0.0"
+    "description": "Agent skills from Tensorust: sanctions and restricted-party screening, LLM cost optimization, drone airspace checks, SBOM audits, counterparty and ownership screening, private credit loan marks, No Surprises Act IDR offers, and LLM API prices",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "tensorust",
-      "description": "Counterparty screen (ownership, control and DoD 1260H / Section 889 / FCC Covered / UFLPA / BIOSECURE vendor lists), BDC private credit mark cross-check, federal IDR offer and arbitrator pick, and LLM API cost, backed by the Tensorust Ontology MCP server",
-      "version": "1.0.0",
+      "description": "Sanctions screening (OFAC, UN, EU, UK, DoD 1260H, Section 889, FCC Covered, UFLPA) with 50% ownership paths, LLM bill audits, model routing and budget caps, live FAA TFR and airspace checks with Remote ID lookup, SBOM audits against the real build, counterparty ownership screen, BDC private credit mark cross-check, federal IDR offers and LLM API cost, backed by hosted Tensorust MCP servers",
+      "version": "1.1.0",
       "author": {
         "name": "Matthew Busel",
         "email": "mattbusel@tensorust.com"
@@ -29,7 +29,16 @@
         "no-surprises-act",
         "idr",
         "llm-pricing",
-        "mcp"
+        "mcp",
+        "ofac",
+        "kyb",
+        "llm-costs",
+        "finops",
+        "drones",
+        "faa",
+        "remote-id",
+        "sbom",
+        "supply-chain"
       ],
       "category": "data",
       "source": "./",
@@ -38,12 +47,40 @@
         "./skills/counterparty-screen",
         "./skills/bdc-mark-crosscheck",
         "./skills/idr-offer",
-        "./skills/llm-api-cost"
+        "./skills/llm-api-cost",
+        "./skills/sanctions-screening",
+        "./skills/llm-cost-optimization",
+        "./skills/drone-airspace-check",
+        "./skills/sbom-audit"
       ],
       "mcpServers": {
         "tensorust-ontology": {
           "type": "http",
           "url": "https://shop.tensorust.com/api/mcp"
+        },
+        "tensorust-restricted-parties": {
+          "type": "http",
+          "url": "https://feed.tensorust.com/mcp"
+        },
+        "tensorust-ai-spend": {
+          "type": "http",
+          "url": "https://spend.tensorust.com/mcp"
+        },
+        "tensorust-llm-prices": {
+          "type": "http",
+          "url": "https://prices.tensorust.com/mcp"
+        },
+        "tensorust-spend-router": {
+          "type": "http",
+          "url": "https://router.tensorust.com/api/mcp"
+        },
+        "tensorust-llm-budget": {
+          "type": "http",
+          "url": "https://budget.tensorust.com/api/budget/mcp"
+        },
+        "tensorust-uas": {
+          "type": "http",
+          "url": "https://uas.tensorust.com/api/mcp"
         }
       }
     },
