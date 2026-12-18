@@ -1,6 +1,26 @@
 # Tensorust agent skills
 
-Four agent skills backed by the hosted [Tensorust Ontology MCP server](https://shop.tensorust.com/api/mcp). They give a coding or research agent public-records data it does not have on its own. Free previews need no key.
+Use an existing JSON export for free or collect fresh data through Apify. Live collection requires an Apify account and can incur per-result fees. Tensorust publishes the five Actors linked below and earns revenue from their use.
+
+## Market research with Apify
+
+| Task | Input and result | Start in Apify |
+|---|---|---|
+| [Check product photos by SKU](https://github.com/Mattbusel/tensorust-skills/blob/main/skills/apify-catalog-image-preflight/SKILL.md) | Reconcile variant images, reject thumbnails and group identical files before import | [Shopify variants](https://apify.com/tensorust/shopify-products-scraper) · [Image ZIP](https://apify.com/tensorust/bulk-file-downloader) |
+| [Benchmark Reels and archive approved clips](https://github.com/Mattbusel/tensorust-skills/blob/main/skills/apify-reels-creative-audit/SKILL.md) | Compare interactions per 1,000 plays and flag clips outside the requested aspect ratio | [Post metrics](https://apify.com/tensorust/instagram-posts-scraper) · [Creative archive](https://apify.com/tensorust/instagram-media-downloader) |
+| [Audit salary bands](https://github.com/Mattbusel/tensorust-skills/blob/main/skills/apify-salary-band-audit/SKILL.md) | Separate postings that start at your floor from those that only reach it | [LinkedIn jobs](https://apify.com/tensorust/linkedin-jobs-scraper) |
+
+Install just the skill you need. Substitute the desired skill name from the table links.
+
+```sh
+npx skills add Mattbusel/tensorust-skills --skill apify-catalog-image-preflight
+```
+
+Try “Check these catalog rows against an 800 px minimum short side. Return a replacement list by SKU and keep duplicate placements.” The skill starts with existing data and checks budget before a paid run.
+
+## Public records and engineering
+
+The [Tensorust Ontology MCP server](https://shop.tensorust.com/api/mcp) supports public-records lookups. Its free previews require no key.
 
 | Skill | What it does |
 |---|---|
@@ -33,5 +53,5 @@ The counterparty-screen skill calls the MCP tools (`lookup_organization`, `expos
 ## Docs and license
 
 - Skill files: [skills/](https://github.com/Mattbusel/tensorust-skills/tree/main/skills)
-- Full data needs a Tensorust key (`Authorization: Bearer tdk_...`): https://shop.tensorust.com/offers/enterprise-api
+- Full records from the Ontology API require a Tensorust key: https://shop.tensorust.com/offers/enterprise-api
 - MIT license: [LICENSE](https://github.com/Mattbusel/tensorust-skills/blob/main/LICENSE)

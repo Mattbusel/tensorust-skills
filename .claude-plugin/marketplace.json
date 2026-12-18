@@ -5,14 +5,14 @@
     "email": "mattbusel@tensorust.com"
   },
   "metadata": {
-    "description": "Agent skills from Tensorust: sanctions and restricted-party screening, LLM cost optimization, drone airspace checks, SBOM audits, counterparty and ownership screening, private credit loan marks, No Surprises Act IDR offers, and LLM API prices",
-    "version": "1.1.0"
+    "description": "Audit Shopify product images, Instagram Reels and LinkedIn pay ranges with Apify. Includes public-records screening, private credit research, model costs, airspace checks and SBOM audits.",
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "tensorust",
-      "description": "Sanctions screening (OFAC, UN, EU, UK, DoD 1260H, Section 889, FCC Covered, UFLPA) with 50% ownership paths, LLM bill audits, model routing and budget caps, live FAA TFR and airspace checks with Remote ID lookup, SBOM audits against the real build, counterparty ownership screen, BDC private credit mark cross-check, federal IDR offers and LLM API cost, backed by hosted Tensorust MCP servers",
-      "version": "1.1.0",
+      "description": "Audit Shopify product images, Instagram Reels and LinkedIn pay ranges with Apify. Includes public-records screening, private credit research, model costs, airspace checks and SBOM audits.",
+      "version": "1.2.0",
       "author": {
         "name": "Matthew Busel",
         "email": "mattbusel@tensorust.com"
@@ -38,7 +38,11 @@
         "faa",
         "remote-id",
         "sbom",
-        "supply-chain"
+        "supply-chain",
+        "apify",
+        "shopify",
+        "instagram",
+        "salary-data"
       ],
       "category": "data",
       "source": "./",
@@ -51,7 +55,10 @@
         "./skills/sanctions-screening",
         "./skills/llm-cost-optimization",
         "./skills/drone-airspace-check",
-        "./skills/sbom-audit"
+        "./skills/sbom-audit",
+        "./skills/apify-salary-band-audit",
+        "./skills/apify-catalog-image-preflight",
+        "./skills/apify-reels-creative-audit"
       ],
       "mcpServers": {
         "tensorust-ontology": {
