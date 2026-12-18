@@ -1,36 +1,51 @@
-name: Verify offline Apify exports and public registry discovery
+name: Validate offline plugin distribution
 on:
   push:
     branches: [verify/apify-export-audit]
 permissions:
   contents: read
 jobs:
-  checks:
+  package:
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v6
         with:
+          repository: Mattbusel/tensorust-skills
+          ref: 4cb51b55998a62ba9066d7000bfadd1c1d62fcf2
           persist-credentials: false
       - run: |
           node --test plugins/apify-export-audit/test/audit.test.mjs
           node plugins/apify-export-audit/skills/check-apify-export/scripts/audit.mjs --help
-          python3 - <<'PY'
-          import json, pathlib
-          for catalog in ['.agents/plugins/marketplace.json','.claude-plugin/marketplace.json']:
-              table=json.load(open(catalog))['plugins']
-              assert len({x['name'] for x in table})==len(table)
-              src=next(t for t in table if t['name']=='apify-export-audit')['source']
-              root=pathlib.Path(src if isinstance(src,str) else src['path'])
-              for m in ['plugin.json','.claude-plugin/plugin.json']:
-                  assert json.load(open(root/m))['name']=='apify-export-audit'
-              assert (root/'skills/check-apify-export/SKILL.md').is_file()
-          PY
-      - name: Verify previously listed skill IDs in the public Eclipse catalog
+      - name: Verify installation of the complete standalone skill
+        env:
+          DISABLE_TELEMETRY: '1'
         run: |
-          python3 - <<'PY'
-          import json,urllib.request
-          data=json.load(urllib.request.urlopen('https://ai.open-vsx.org/api/v1/all.json',timeout=30))
-          for key in ['apify-salary-band-audit','apify-catalog-image-preflight','apify-reels-creative-audit','throng-review','apify-export-audit']:
-              print(key, key in json.dumps(data))
-          PY
+          cd "$RUNNER_TEMP"
+          mkdir check
+          cd check
+          npx --yes skills add https://github.com/Mattbusel/tensorust-skills/tree/4cb51b55998a62ba9066d7000bfadd1c1d62fcf2/plugins/apify-export-audit/skills/check-apify-export --agent codex --yes
+          node .agents/skills/check-apify-export/scripts/audit.mjs --help
+  vendor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: eclipsefdn-ai-registry/ai-registry-core
+          ref: df133e429941abab6d86f99251f55ceeb249117a
+          path: core
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: Mattbusel/ai-registry-tensorust
+          ref: df0cdf79813b8c9b6b056786608664b05356fbfb
+          path: vendor
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: |
+          cd core
+          npm ci
+          npm run validate-vendor -- ../vendor
