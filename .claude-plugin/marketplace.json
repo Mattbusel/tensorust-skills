@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Choose a standalone tool for PR verification, AI cost and reliability checks, drone telemetry or visual loops. Includes Apify export audits, public-records screening, private credit and SBOM workflows.",
-    "version": "1.3.0"
+    "version": "1.4.0"
   },
   "plugins": [
     {
@@ -139,6 +139,12 @@
       "description": "Replay a sequence of AI provider failures under a shared dollar limit. Use for 429 or 503 incidents, agent retry budgets and testing outage policies without sending live requests.",
       "source": "./plugins/retry-spend",
       "homepage": "https://github.com/Mattbusel/tokio-prompt-orchestrator/tree/main/plugins/retry-spend"
+    },
+    {
+      "name": "apify-export-audit",
+      "description": "Check LinkedIn salary floors, Shopify SKU photos or Instagram Reels in exported JSON. Run offline with Node, get a count summary or export CSV. No API key required.",
+      "source": "./plugins/apify-export-audit",
+      "homepage": "https://github.com/Mattbusel/tensorust-skills/tree/main/plugins/apify-export-audit"
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "apify-export-audit",
+  "version": "1.0.0",
+  "description": "Check LinkedIn salary floors, Shopify SKU photos or Instagram Reels in exported JSON. Run offline with Node, get a count summary or export CSV. No API key required.",
+  "author": {
+    "name": "Tensorust",
+    "url": "https://github.com/Mattbusel"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Mattbusel/tensorust-skills",
+  "homepage": "https://github.com/Mattbusel/tensorust-skills/tree/main/plugins/apify-export-audit",
+  "keywords": [
+    "apify",
+    "instagram-reels",
+    "shopify",
+    "salary",
+    "csv"
+  ]
+}

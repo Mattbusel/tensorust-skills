@@ -4,6 +4,8 @@ Use an existing JSON export for free or collect fresh data through Apify. Live c
 
 ## Market research with Apify
 
+[Install the standalone export audit plugin](plugins/apify-export-audit) to process existing data with Node 20+. Run a salary, image or Reels check with no network requests. Use `--summary` for counts only or `--csv` for a spreadsheet.
+
 Try a local check first. Paste JSON or start with a sample, adjust the threshold and download the results as CSV. [Salary ranges](https://mattbusel.github.io/salary-range-checker/) · [Shopify images](https://mattbusel.github.io/shopify-image-checker/) · [Reels engagement](https://mattbusel.github.io/reels-engagement-calculator/)
 
 | Task | Input and result | Start in Apify |

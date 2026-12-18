@@ -1,0 +1,10 @@
+{
+  "name": "apify-export-audit",
+  "version": "1.0.0",
+  "description": "Check LinkedIn salary floors, Shopify SKU photos or Instagram Reels in exported JSON. Run offline with Node, get a count summary or export CSV. No API key required.",
+  "author": {
+    "name": "Tensorust",
+    "url": "https://github.com/Mattbusel"
+  },
+  "license": "MIT"
+}
