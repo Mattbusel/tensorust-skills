@@ -1,0 +1,38 @@
+name: Verify public Apify skill references
+on:
+  push:
+    branches: [verify/audit-skill-install]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: Mattbusel/awesome-skills
+          ref: 706afe31a7abc7652d85560faea872cb618bfef6
+          persist-credentials: false
+      - name: Verify apify-salary-band-audit against the public Store
+        run: |
+          bash scripts/lint_telemetry.sh skills/apify-salary-band-audit
+          python3 scripts/lint_references.py skills/apify-salary-band-audit --check-actors skills/apify-salary-band-audit
+      - uses: actions/checkout@v6
+        with:
+          repository: Mattbusel/awesome-skills
+          ref: 0c17d9d90744ac2b52c1fe0cdb8ffd7e396959a5
+          persist-credentials: false
+      - name: Verify apify-catalog-image-preflight against the public Store
+        run: |
+          bash scripts/lint_telemetry.sh skills/apify-catalog-image-preflight
+          python3 scripts/lint_references.py skills/apify-catalog-image-preflight --check-actors skills/apify-catalog-image-preflight
+      - uses: actions/checkout@v6
+        with:
+          repository: Mattbusel/awesome-skills
+          ref: bf6202afe4543a2a946ea11f268ad21ef2766812
+          persist-credentials: false
+      - name: Verify apify-reels-creative-audit against the public Store
+        run: |
+          bash scripts/lint_telemetry.sh skills/apify-reels-creative-audit
+          python3 scripts/lint_references.py skills/apify-reels-creative-audit --check-actors skills/apify-reels-creative-audit
