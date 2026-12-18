@@ -1,0 +1,21 @@
+name: Verify public audit skill discovery and install
+on:
+  push:
+    branches: [verify/audit-skill-install]
+permissions: {}
+jobs:
+  discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Find published skills using the public skills CLI
+        run: |
+          node --version
+          npx --yes skills add Mattbusel/tensorust-skills --list
+      - name: Exercise installation in a clean project
+        run: |
+          npx --yes skills add Mattbusel/tensorust-skills --skill apify-salary-band-audit apify-catalog-image-preflight apify-reels-creative-audit --agent codex --yes
+          for slug in apify-salary-band-audit apify-catalog-image-preflight apify-reels-creative-audit; do
+            test -s ".agents/skills/$slug/SKILL.md"
+            test -s ".agents/skills/$slug/references/gotchas.md"
+          done
