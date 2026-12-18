@@ -12,6 +12,8 @@ Try a local check first. Paste JSON or start with a sample, adjust the threshold
 | [Benchmark Reels and archive approved clips](https://github.com/Mattbusel/tensorust-skills/blob/main/skills/apify-reels-creative-audit/SKILL.md) | Compare interactions per 1,000 plays and flag clips outside the requested aspect ratio | [Post metrics](https://apify.com/tensorust/instagram-posts-scraper) · [Creative archive](https://apify.com/tensorust/instagram-media-downloader) |
 | [Audit salary bands](https://github.com/Mattbusel/tensorust-skills/blob/main/skills/apify-salary-band-audit/SKILL.md) | Separate postings that start at your floor from those that only reach it | [LinkedIn jobs](https://apify.com/tensorust/linkedin-jobs-scraper) |
 
+Prefer n8n? [Download the five manual workflows](https://github.com/Mattbusel/n8n-nodes-tensorust#apify-workflows-for-n8n). The first run works offline. Each workflow has a disabled Apify step for live data and a separate result table you can filter.
+
 Install just the skill you need. Substitute the desired skill name from the table links.
 
 ```sh
