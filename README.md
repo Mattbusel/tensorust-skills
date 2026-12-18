@@ -4,6 +4,8 @@ Use an existing JSON export for free or collect fresh data through Apify. Live c
 
 ## Market research with Apify
 
+Try a local check first. Paste JSON or start with a sample, adjust the threshold and download the results as CSV. [Salary ranges](https://mattbusel.github.io/salary-range-checker/) · [Shopify images](https://mattbusel.github.io/shopify-image-checker/) · [Reels engagement](https://mattbusel.github.io/reels-engagement-calculator/)
+
 | Task | Input and result | Start in Apify |
 |---|---|---|
 | [Check product photos by SKU](https://github.com/Mattbusel/tensorust-skills/blob/main/skills/apify-catalog-image-preflight/SKILL.md) | Reconcile variant images, reject thumbnails and group identical files before import | [Shopify variants](https://apify.com/tensorust/shopify-products-scraper) · [Image ZIP](https://apify.com/tensorust/bulk-file-downloader) |
