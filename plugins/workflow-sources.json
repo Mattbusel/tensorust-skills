@@ -1,0 +1,37 @@
+{
+  "throng-review": {
+    "repository": "Mattbusel/throng",
+    "revision": "648fa54142424dc296c8ef045da0ee6f3a86daa0",
+    "source": "plugins/throng-review"
+  },
+  "prompt-confidence": {
+    "repository": "Mattbusel/Every-Other-Token",
+    "revision": "d2cad73dd24cfa2cc7dbeb1e0261ead84cd19b16",
+    "source": "plugins/prompt-confidence"
+  },
+  "customer-llm-cost": {
+    "repository": "Mattbusel/llm-prices",
+    "revision": "4cdd74901e7ec4478ab6dcc739223d842ccb711c",
+    "source": "plugins/customer-llm-cost"
+  },
+  "klv-regression": {
+    "repository": "Mattbusel/misb",
+    "revision": "f012691852efa39665aca5961503976462eedc4a",
+    "source": "plugins/klv-regression"
+  },
+  "lorenz-vj-loop": {
+    "repository": "Mattbusel/proof-engine",
+    "revision": "22557c76455d32722dcb1c5de789307d23622e85",
+    "source": "plugins/lorenz-vj-loop"
+  },
+  "receiver-replay": {
+    "repository": "Mattbusel/remoteid",
+    "revision": "6704ec17edaab6a7601dbd0ff3a4bbea458eda8d",
+    "source": "plugins/receiver-replay"
+  },
+  "retry-spend": {
+    "repository": "Mattbusel/tokio-prompt-orchestrator",
+    "revision": "b33b894dbaced1b35c65a8f1ba871b1671503294",
+    "source": "plugins/retry-spend"
+  }
+}

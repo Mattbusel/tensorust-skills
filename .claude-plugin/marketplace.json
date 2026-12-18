@@ -5,8 +5,8 @@
     "email": "mattbusel@tensorust.com"
   },
   "metadata": {
-    "description": "Audit Shopify product images, Instagram Reels and LinkedIn pay ranges with Apify. Includes public-records screening, private credit research, model costs, airspace checks and SBOM audits.",
-    "version": "1.2.0"
+    "description": "Choose a standalone tool for PR verification, AI cost and reliability checks, drone telemetry or visual loops. Includes Apify export audits, public-records screening, private credit and SBOM workflows.",
+    "version": "1.3.0"
   },
   "plugins": [
     {
@@ -97,6 +97,48 @@
       "source": "./plugins/tensorust-private-credit",
       "category": "data",
       "homepage": "https://shop.tensorust.com/mcp"
+    },
+    {
+      "name": "throng-review",
+      "description": "Recheck a pull request report against Git HEAD, its merge base, changed lines and test result offline. Run a local regression demo or request parallel Claude Code and Codex reviews.",
+      "source": "./plugins/throng-review",
+      "homepage": "https://github.com/Mattbusel/throng/tree/main/plugins/throng-review"
+    },
+    {
+      "name": "prompt-confidence",
+      "description": "Test whether a prompt edit reduced token confidence across matched OpenAI Chat Completions. Use for JSONL logprob comparisons, prompt regression gates or case-level drops without a second model call.",
+      "source": "./plugins/prompt-confidence",
+      "homepage": "https://github.com/Mattbusel/Every-Other-Token/tree/main/plugins/prompt-confidence"
+    },
+    {
+      "name": "customer-llm-cost",
+      "description": "Allocate OpenAI and Anthropic spend to customers from token usage exports. Use to reconcile model usage, apply a contract discount or find unpriced rows offline.",
+      "source": "./plugins/customer-llm-cost",
+      "homepage": "https://github.com/Mattbusel/llm-prices/tree/main/plugins/customer-llm-cost"
+    },
+    {
+      "name": "klv-regression",
+      "description": "Check raw MISB ST 0601 KLV streams for metadata loss or invalid packets after a drone video encoder change. Use for pre-release STANAG 4609 telemetry regression testing.",
+      "source": "./plugins/klv-regression",
+      "homepage": "https://github.com/Mattbusel/misb/tree/main/plugins/klv-regression"
+    },
+    {
+      "name": "lorenz-vj-loop",
+      "description": "Render a seamless Lorenz camera orbit and encode it for a VJ set or LED wall. Use for reproducible headless stage visuals, frame sequences or a loopable H.264 clip.",
+      "source": "./plugins/lorenz-vj-loop",
+      "homepage": "https://github.com/Mattbusel/proof-engine/tree/main/plugins/lorenz-vj-loop"
+    },
+    {
+      "name": "receiver-replay",
+      "description": "Check an ASTM F3411 Remote ID receiver against labeled PCAP files. Use to detect missed alerts or false positives during an offline regression run.",
+      "source": "./plugins/receiver-replay",
+      "homepage": "https://github.com/Mattbusel/remoteid/tree/main/plugins/receiver-replay"
+    },
+    {
+      "name": "retry-spend",
+      "description": "Replay a sequence of AI provider failures under a shared dollar limit. Use for 429 or 503 incidents, agent retry budgets and testing outage policies without sending live requests.",
+      "source": "./plugins/retry-spend",
+      "homepage": "https://github.com/Mattbusel/tokio-prompt-orchestrator/tree/main/plugins/retry-spend"
     }
   ]
 }
