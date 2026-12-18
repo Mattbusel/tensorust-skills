@@ -1,0 +1,36 @@
+name: Verify offline Apify exports and public registry discovery
+on:
+  push:
+    branches: [verify/apify-export-audit]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          node --test plugins/apify-export-audit/test/audit.test.mjs
+          node plugins/apify-export-audit/skills/check-apify-export/scripts/audit.mjs --help
+          python3 - <<'PY'
+          import json, pathlib
+          for catalog in ['.agents/plugins/marketplace.json','.claude-plugin/marketplace.json']:
+              table=json.load(open(catalog))['plugins']
+              assert len({x['name'] for x in table})==len(table)
+              src=next(t for t in table if t['name']=='apify-export-audit')['source']
+              root=pathlib.Path(src if isinstance(src,str) else src['path'])
+              for m in ['plugin.json','.claude-plugin/plugin.json']:
+                  assert json.load(open(root/m))['name']=='apify-export-audit'
+              assert (root/'skills/check-apify-export/SKILL.md').is_file()
+          PY
+      - name: Verify previously listed skill IDs in the public Eclipse catalog
+        run: |
+          python3 - <<'PY'
+          import json,urllib.request
+          data=json.load(urllib.request.urlopen('https://ai.open-vsx.org/api/v1/all.json',timeout=30))
+          for key in ['apify-salary-band-audit','apify-catalog-image-preflight','apify-reels-creative-audit','throng-review','apify-export-audit']:
+              print(key, key in json.dumps(data))
+          PY
